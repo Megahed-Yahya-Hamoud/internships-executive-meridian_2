@@ -1,0 +1,29 @@
+graph LR
+    Main["src/main.tsx"] --> App["src/App.tsx"]
+    Main --> GlobalCSS["src/styles/global.css"]
+    GlobalCSS --> TokensCSS["src/styles/tokens.css"]
+
+    App --> ThemeCtx["src/context/ThemeContext.tsx"]
+    App --> AuthCtx["src/context/AuthContext.tsx"]
+    App --> ToastCtx["src/context/ToastContext.tsx"]
+    App --> Layout["src/components/Layout.tsx"]
+    App --> Pages["src/pages/*.tsx (12 lazy routes)"]
+
+    Layout --> Header["src/components/Header.tsx"]
+    Layout --> Footer["src/components/Footer.tsx"]
+    Header --> CmdModal["src/components/CommandSearchModal.tsx"]
+
+    Pages --> ExecCards["src/components/ExecutiveCards.tsx"]
+    Pages --> FilterBar["src/components/OpportunityFilterBar.tsx"]
+    Pages --> Marquee["src/components/CompaniesMarquee.tsx"]
+    Pages --> Feedback["src/components/StateFeedback.tsx"]
+    Pages --> Hook["src/hooks/useAsyncResource.ts"]
+
+    Hook --> Services["src/services/*.ts"]
+    FilterBar --> Services
+    CmdModal --> Services
+    AuthCtx --> AuthSvc["src/services/authService.ts"]
+
+    Services --> HttpClient["src/api/httpClient.ts"]
+    Services --> Endpoints["src/api/endpoints.ts"]
+    HttpClient --> Config["src/api/config.ts"]
