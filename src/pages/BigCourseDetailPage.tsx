@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import { IconArrowLeft, IconCheck, IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -67,7 +68,7 @@ export default function BigCourseDetailPage() {
                   </button>
                 </div>
                 <div style={{ textAlign: "center" }}>
-                  <img
+                  <SafeImage
                     src={track.img2 || track.img}
                     alt={track.title}
                     style={{ maxWidth: "100%", maxHeight: 220, objectFit: "contain", borderRadius: 10 }}

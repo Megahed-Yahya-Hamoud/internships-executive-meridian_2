@@ -1,3 +1,4 @@
+import SafeImage from "./SafeImage";
 import {
   IconArrowRight,
   IconBriefcase,
@@ -13,7 +14,7 @@ export function InternshipRowCard({ item }: { item: Internship }) {
   return (
     <Link to={`/internships/${item.id}`} className="em-row-card">
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <img
+        <SafeImage
           src={item.img}
           alt={item.title}
           width={46}
@@ -56,7 +57,7 @@ export function JobRowCard({ item }: { item: Job }) {
   return (
     <Link to={`/jobs/${item.id}`} className="em-row-card">
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <img
+        <SafeImage
           src={item.img}
           alt={item.title}
           width={46}
@@ -98,7 +99,7 @@ export function JobRowCard({ item }: { item: Job }) {
 export function CourseCard({ item }: { item: Course }) {
   return (
     <Link to={`/courses/${item.id}`} className="em-card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      <img
+      <SafeImage
         src={item.img}
         alt={item.title}
         loading="lazy"
@@ -126,7 +127,7 @@ export function CourseCard({ item }: { item: Course }) {
 export function BigCourseCard({ item }: { item: BigCourse }) {
   return (
     <Link to={`/big-courses/${item.id}`} className="em-accent-card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      <img
+      <SafeImage
         src={item.img}
         alt={item.title}
         loading="lazy"

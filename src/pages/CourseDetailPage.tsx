@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import { IconArrowLeft, IconCheck, IconClock, IconStar, IconUsers } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -144,7 +145,7 @@ export default function CourseDetailPage() {
               {STUDENT_REVIEWS.map(r => (
                 <div key={r.id} className="em-card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <img src={r.avatar} alt={r.name} width={36} height={36} style={{ borderRadius: "50%" }} loading="lazy" />
+                    <SafeImage src={r.avatar} alt={r.name} width={36} height={36} style={{ borderRadius: "50%" }} loading="lazy" />
                     <div>
                       <strong style={{ fontSize: 14, display: "block" }}>{r.name}</strong>
                       <span style={{ fontSize: 11, color: "var(--em-text-muted)" }}>{r.timeAgo}</span>

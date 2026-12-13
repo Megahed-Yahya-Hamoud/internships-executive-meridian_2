@@ -1,3 +1,4 @@
+import SafeImage from "@/components/SafeImage";
 import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { DetailSkeleton, ErrorState } from "@/components/StateFeedback";
@@ -47,7 +48,7 @@ export default function InternshipDetailPage() {
           <div className="em-accent-card" style={{ marginBottom: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <img
+                <SafeImage
                   src={intern.img}
                   alt={intern.title}
                   width={60}

@@ -42,6 +42,21 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 1080) setMobileOpen(false);
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, []);
+
   function handleLogout() {
     logoutSession();
     showToast("Signed out successfully", "success");
@@ -87,7 +102,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="em-nav em-desktop-only" aria-label="Primary navigation">
+          <nav className="em-nav em-hdr-desktop" aria-label="Primary navigation">
             {NAV_ITEMS.map(item => (
               <NavLink
                 key={item.to}
@@ -101,10 +116,10 @@ export default function Header() {
             ))}
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div className="em-header-actions">
             <button
               type="button"
-              className="em-icon-btn em-mobile-only"
+              className="em-icon-btn em-hdr-mobile"
               onClick={() => setSearchOpen(true)}
               aria-label="Search">
               <IconSearch size={17} />
@@ -119,7 +134,7 @@ export default function Header() {
               {theme === "light" ? <IconMoon size={17} /> : <IconSun size={17} />}
             </button>
 
-            <div className="em-desktop-only" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div className="em-hdr-desktop em-header-auth">
               {isAuthenticated ? (
                 <>
                   <span
@@ -160,7 +175,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="em-icon-btn em-mobile-only"
+              className="em-icon-btn em-hdr-mobile"
               onClick={() => setMobileOpen(v => !v)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}>
@@ -168,17 +183,10 @@ export default function Header() {
             </button>
           </div>
         </div>
-      </header>
 
       {mobileOpen && (
-        <div
-          className="em-mobile-only"
-          style={{
-            background: "var(--em-surface)",
-            borderBottom: "1px solid var(--em-border)",
-            padding: 16,
-          }}>
-          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div className="em-mobile-menu em-hdr-mobile-block">
+          <div className="em-container em-mobile-menu-inner">
             {NAV_ITEMS.map(item => (
               <NavLink
                 key={item.to}
@@ -186,7 +194,7 @@ export default function Header() {
                 end={item.end}
                 onClick={() => setMobileOpen(false)}
                 style={({ isActive }) => ({
-                  padding: "8px 10px",
+                  padding: "12px 12px",
                   borderRadius: 6,
                   fontWeight: 600,
                   background: isActive ? "var(--em-accent-soft)" : "transparent",
@@ -214,6 +222,7 @@ export default function Header() {
           </div>
         </div>
       )}
+      </header>
 
       <CommandSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

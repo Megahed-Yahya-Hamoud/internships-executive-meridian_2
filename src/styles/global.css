@@ -83,6 +83,8 @@ select:focus-visible {
 }
 
 .em-wordmark {
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -109,6 +111,38 @@ select:focus-visible {
   gap: 20px;
   height: 100%;
 }
+
+.em-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.em-header-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.em-hdr-mobile,
+.em-hdr-mobile-block { display: none; }
+
+.em-mobile-menu {
+  background: var(--em-surface);
+  border-top: 1px solid var(--em-border);
+  max-height: calc(100vh - 66px);
+  max-height: calc(100dvh - 66px);
+  overflow-y: auto;
+  padding: 12px 0 16px;
+}
+
+.em-mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+img { max-width: 100%; }
 
 .em-nav-link {
   height: 100%;
@@ -378,11 +412,37 @@ select:focus-visible {
 .em-marquee-track {
   display: flex;
   width: max-content;
-  gap: 44px;
-  animation: em-marquee 28s linear infinite;
+  animation: em-marquee 70s linear infinite;
+  will-change: transform;
+}
+
+/* Each group holds enough logos to be wider than the screen, so the loop is seamless */
+.em-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  flex-shrink: 0;
+}
+
+.em-marquee-wrap:hover .em-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .em-marquee-group { gap: 20px; padding-right: 20px; }
+  .em-marquee-track { animation-duration: 50s; }
+  .em-marquee-logo { height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-marquee-track { animation: none; }
+  .em-marquee-wrap { overflow-x: auto; }
 }
 
 .em-marquee-logo {
+  flex-shrink: 0;
+  max-width: none;
   height: 34px;
   width: auto;
   object-fit: contain;
@@ -450,6 +510,14 @@ select:focus-visible {
 
 .em-mobile-only { display: none; }
 
+/* Header: collapse to the hamburger layout before the desktop nav can overflow */
+@media (max-width: 1080px) {
+  .em-hdr-desktop { display: none !important; }
+  .em-hdr-mobile { display: inline-grid; }
+  .em-hdr-mobile-block { display: block; }
+  .em-nav-link { font-size: 13px; }
+}
+
 @media (max-width: 980px) {
   .em-split-hero { grid-template-columns: 1fr; }
   .em-filter-bar { grid-template-columns: 1fr 1fr; }
@@ -467,4 +535,14 @@ select:focus-visible {
 
 @media (max-width: 480px) {
   .em-container { padding: 0 16px; }
+  .em-header-inner { gap: 8px; }
+  .em-header-actions { gap: 6px; }
+  .em-wordmark { font-size: 17px; gap: 6px; }
+  .em-wordmark-badge { width: 26px; height: 26px; font-size: 13px; }
+  .em-icon-btn { width: 34px; height: 34px; }
+}
+
+@media (max-width: 360px) {
+  .em-wordmark { font-size: 15px; }
+  .em-wordmark-badge { display: none; }
 }
